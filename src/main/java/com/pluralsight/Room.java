@@ -32,18 +32,13 @@ public class Room {
         return (!this.dirty && !this.occupied);
     }
 
-    public boolean checkIn() {
-        if (isAvailable()) {
-            return (this.occupied && !this.dirty);
-        }
-        return false;
+    public void checkIn() {
+        this.occupied = true;
+        this.dirty = true;
     }
 
-    public boolean checkOut() {
-        if (isAvailable()) {
-            return (!this.occupied && this.dirty);
-        }
-        return false;
+    public void checkOut() {
+        this.dirty = true;
     }
 
     public boolean cleanRoom() {
