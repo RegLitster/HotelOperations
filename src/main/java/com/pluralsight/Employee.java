@@ -1,14 +1,6 @@
 package com.pluralsight;
-//*Modify the Employee class to add a punchIn and punchOut methods. Each
-//time the employee punches in, we track their start time.
-//When they punch out, we calculate how many hours they have worked and add
-//that time to their hours worked.
-//To keep the math simple for now, each function will take a double as an input
-//argument.
-//punchIn(double time)
-//punchOut(double time)
 
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 public class Employee {
     private int employeeId;
@@ -54,29 +46,40 @@ public class Employee {
     }
     public void punchOut(double time){
         this.hoursWorked += (time-this.startTime);
-        this.startTime = 0;
+        this.startTime = -1;
     }
     public void punchIn(){
-        LocalTime today = LocalTime.now();
+        LocalDateTime today = LocalDateTime.now();
         this.startTime = today.getHour() + today.getMinute() / 60.0;
 
     }
     public void punchOut(){
-        LocalTime today = LocalTime.now();
+        LocalDateTime today = LocalDateTime.now();
         double time = today.getHour() + today.getMinute() / 60.0;
         this.hoursWorked += (time - this.startTime);
-        this.startTime = 0;
+        this.startTime = -1;
     }
 
+    public void punchTimeCard(double time) {
 
-//public void punchTimeCard(double time) {
-//
-//    if (this.startTime > 0) {
-//        this.hoursWorked += (time - this.startTime);
-//        this.startTime = 0;
-//    } else {
-//        this.startTime = time;
-//    }
+    if (this.startTime > -1) {
+        this.hoursWorked += (time - this.startTime);
+        this.startTime = 0;
+    } else {
+        this.startTime = time;
+    }
 
-//}
+}
+    public void punchTimeCard() {
+        LocalDateTime today = LocalDateTime.now();
+        double time = today.getHour() + today.getMinute() / 60.0;
+
+        if (this.startTime > -1) {
+            this.hoursWorked += (time - this.startTime);
+            this.startTime = 0;
+        } else {
+            this.startTime = time;
+        }
+
+    }
 }

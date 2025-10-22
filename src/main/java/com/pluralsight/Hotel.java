@@ -23,17 +23,15 @@ public class Hotel {
         this.bookedBasicRooms = bookedBasicRooms;
     }
 
-    public boolean bookRoom(int numberOfRoomsToBook, boolean isSuite) {
+    public boolean bookRoom(int numberOfRooms, boolean isSuite) {
         if (isSuite) {
-            int availableSuites = getAvailableSuites();
-            if (numberOfRoomsToBook <= availableSuites) {
-                bookedSuites += numberOfRoomsToBook;
+            if (getAvailableSuites() >= numberOfRooms) {
+                bookedSuites += numberOfRooms;
                 return true;
             }
         } else {
-            int availableBasicRooms = getAvailableRooms();
-            if (numberOfRoomsToBook <= availableBasicRooms) {
-                bookedBasicRooms += numberOfRoomsToBook;
+            if (getAvailableRooms() >= numberOfRooms) {
+                bookedBasicRooms += numberOfRooms;
                 return true;
             }
         }
@@ -41,10 +39,10 @@ public class Hotel {
     }
 
     public int getAvailableSuites() {
-        return numberOfSuites - bookedSuites;
+        return this.numberOfSuites - this.bookedSuites;
     }
 
     public int getAvailableRooms() {
-        return numberOfRooms - bookedBasicRooms;
+        return this.numberOfRooms - this.bookedBasicRooms;
     }
 }
